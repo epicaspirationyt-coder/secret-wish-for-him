@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jo's Magical Surprise | Airy Fusion ✨</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;1,400&family=Playfair+Display:ital,wght@0,700;1,700&family=Quicksand:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --airy-blue: #e3f2fd;
+            --soft-beige: #fdfaf5;
+            --accent-gold: #d4af37;
+            --deep-text: #2c3e50;
+            --glass-white: rgba(255, 255, 255, 0.45);
+            --premium-pink: #ffb7c5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, var(--soft-beige) 0%, var(--airy-blue) 100%);
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #interactive-bg { position: absolute; top: 0; left: 0; z-index: 1; }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            background: var(--glass-white);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 40px;
+            padding: 50px 30px;
+            text-align: center;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.04);
+            transition: 0.4s ease;
+        }
+
+        .tagline {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 10px;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: #1a1a1a; margin-bottom: 5px; }
+
+        .divider-box { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 15px 0 20px; }
+        .line { height: 1px; width: 50px; background: linear-gradient(90deg, transparent, var(--accent-gold), transparent); }
+        .pulse-heart { color: var(--premium-pink); font-size: 22px; animation: heartPulse 2s infinite ease-in-out; }
+
+        @keyframes heartPulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.35); opacity: 1; } }
+
+        .arabic { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--accent-gold); margin-bottom: 30px; font-style: italic; }
+
+        .timer-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 30px; }
+        .time-box { flex: 1; background: rgba(255, 255, 255, 0.8); border-radius: 20px; padding: 15px 5px; border: 1px solid #f0f0f0; }
+        .val { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: #333; }
+        .label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; color: #888; }
+        .blue-active { background: #e1f5fe !important; border-color: #81d4fa !important; }
+
+        .footer { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: #aaa; font-weight: 500; }
+
+        .skip-btn {
+            position: fixed; bottom: 30px; right: 30px; z-index: 100;
+            background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);
+            border: 1px solid white; padding: 8px 18px; border-radius: 50px;
+            font-size: 12px; letter-spacing: 2px; color: var(--accent-gold);
+            cursor: pointer; transition: 0.3s; font-weight: 700;
+        }
+
+        #unlock-btn {
+            display: none; margin-top: 20px; width: 100%;
+            background: var(--accent-gold); color: white; padding: 15px;
+            border-radius: 20px; border: none; cursor: pointer; font-weight: 700;
+            animation: popUp 0.5s ease;
+        }
+
+        #password-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(15px);
+            z-index: 200; display: none; justify-content: center; align-items: center;
+        }
+
+        .pass-card {
+            background: white; padding: 40px; border-radius: 30px; text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1); max-width: 350px; width: 90%;
+            animation: popUp 0.4s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .pass-input {
+            width: 100%; padding: 12px; border-radius: 15px; border: 1px solid #eee;
+            background: #f9f9f9; text-align: center; font-size: 1.2rem; margin-bottom: 10px; outline: none;
+        }
+
+        .error-note { color: #ff5252; font-size: 10px; display: none; margin-bottom: 15px; font-weight: 600; }
+        .pass-tip { color: #888; font-size: 11px; margin-bottom: 15px; font-style: italic; }
+
+        .btn { padding: 12px 25px; border-radius: 15px; border: none; cursor: pointer; font-weight: 600; }
+        .btn-gold { background: var(--accent-gold); color: white; }
+
+        #prank-page { display: none; }
+        #btn-frame { position: relative; height: 200px; width: 100%; margin-top: 20px; }
+        #prank-btn { position: absolute; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2); min-width: 140px; z-index: 300; }
+
+        #letter-page { display: none; perspective: 1000px; }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background: #ffffff;
+            margin: 40px auto;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1), inset 0 -5px 15px rgba(0,0,0,0.05);
+            transition: 0.5s ease;
+            cursor: pointer;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #fdfdfd;
+            z-index: 5;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.08));
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-back-cover {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 100%;
+            background: #fcfcfc;
+            border-radius: 0 0 15px 15px;
+            z-index: 3;
+            box-shadow: inset 0 -5px 15px rgba(0,0,0,0.02);
+            transition: opacity 0.4s ease;
+        }
+        
+        .envelope-wrapper.open .envelope-back-cover { opacity: 0; }
+
+        .letter-paper {
+            position: absolute;
+            bottom: 10px; left: 10px;
+            width: 260px;
+            height: 150px;
+            background: #fffef9;
+            background-image: radial-gradient(#e0e0e0 0.8px, transparent 0.8px);
+            background-size: 18px 18px;
+            border-radius: 8px;
+            padding: 20px;
+            z-index: 2;
+            transition: all 0.8s ease;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .envelope-wrapper.open .letter-paper {
+            height: 420px;
+            width: 340px;
+            bottom: -120px;
+            left: -30px;
+            z-index: 20;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            padding: 40px 30px;
+        }
+
+        .letter-content {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #4a4a4a;
+            white-space: pre-wrap;
+            height: 100%;
+            overflow-y: auto;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .seal-btn {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px; height: 50px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.3rem;
+            box-shadow: 0 5px 12px rgba(212, 175, 55, 0.5);
+            transition: 0.3s;
+        }
+
+        #cake-page, #slice-page { display: none; }
+
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            cursor: none;
+            background: white;
+            touch-action: none;
+        }
+
+        .cake-image-bg { width: 100%; height: 100%; object-fit: cover; }
+
+        #cut-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 5;
+        }
+
+        #knife-cursor {
+            position: absolute;
+            width: 30px; height: 30px;
+            pointer-events: none;
+            z-index: 10;
+            display: none;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+        }
+
+        .percentage-badge {
+            display: inline-block;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 20px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .cute-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 2px solid var(--premium-pink);
+            color: var(--accent-gold);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 183, 197, 0.3);
+            transition: 0.3s;
+            display: none;
+            white-space: nowrap;
+        }
+        .cute-btn:hover { background: var(--premium-pink); color: white; transform: translateX(-50%) translateY(-3px); }
+
+        .slice-img { width: 250px; margin-bottom: 20px; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="https://www.dropbox.com/scl/fi/wayzuer7q3mzpk98zzrbx/Maha-Ftouni-Agmal-Faeo-_.mp3?rlkey=aztrw6t3i89ome32p77hrf7b7&st=ws1p8k07&dl=1" loop autoplay></audio>
+
+    <canvas id="interactive-bg"></canvas>
+
+    <div class="main-container" id="main-content">
+        <p class="tagline">A beautiful surprise awaits</p>
+        <h1>For My Dearest Jo</h1>
+        <div class="divider-box"><div class="line"></div><div class="pulse-heart">❤</div><div class="line"></div></div>
+        <p class="arabic">شيء مميز قادم من أجلك</p>
+        <div class="timer-row">
+            <div class="time-box"><span class="val" id="d">00</span><span class="label">Days</span></div>
+            <div class="time-box"><span class="val" id="h">00</span><span class="label">Hours</span></div>
+            <div class="time-box"><span class="val" id="m">00</span><span class="label">Mins</span></div>
+            <div class="time-box blue-active"><span class="val" id="s" style="color: #03a9f4;">00</span><span class="label" style="color: #03a9f4;">Secs</span></div>
+        </div>
+        <p class="footer">Unlocking on May 11, 2026</p>
+        <button id="unlock-btn" onclick="goToPrank()">Unlock the Journey ➔</button>
+    </div>
+
+    <div class="main-container" id="prank-page">
+        <p class="tagline">The Magic Is Real</p>
+        <h1 style="font-size: 2.2rem;">Ready for it?</h1>
+        <div class="divider-box"><div class="line"></div><div class="pulse-heart">✨</div><div class="line"></div></div>
+        <p style="font-size: 14px; color: #555; line-height: 1.6;">Something magical is just a catch away! ✨</p>
+        <div id="btn-frame"><button id="prank-btn" class="btn btn-gold">Start Journey</button></div>
+    </div>
+
+    <div class="main-container" id="letter-page">
+        <p class="tagline">Message for You</p>
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-back-cover"></div>
+            <div class="seal-btn" onclick="openLetter(event)">❤</div>
+            <div class="letter-paper">
+                <div class="letter-content" id="letter-content-div">حبيبي الحلو يوسف ، كل عام وانتا بألف خير يا احلى النعم الي ربنا رزقني اياها. بلشت اكتب ومش عارفه شو اكتب او كيف اوصفلك how lucky I am to have you , صرلنا منعرف بعض فتره قصيره بس مرقنا كثير شغلات سوا يروحي وكل مره تثبتلي انك شخص الي كنت استناه دايمن يجي ينور ويضيف إضافة حلوه عحياتي ، بتمنى في ها اليوم جد ننبسط مع بعض ويكون من احلى ايام حياتك زي كيف يوم ميلادي كان من اسعد ايام حياتي. أنا بحبك كتير يوسفي وما بدي أتخلى عنك بالعكس بدي احبك اكتر ويوم عن يوم بحبك اكتر ، متاسفه اني مزاجيه مرات متاسفه إذا بعلي صوتي مرات متاسفه إذا بعرفش اوصل افكاري صح مرات بس الي متأكده منه اني جد بحبك ولو في يوم من الايام حسيت العكس ارجع اقرأ الرساله وذكرني فيها.
+انتا كتير بتتعب عشاني وانا حابه دايمن اتعب عشانك وعشان سعادتنا وأحمل شوي عنك، بديش اطول عليك بس بدي اياك تنسا كلشي بكرا وبس تتذكر ان you and me against everything together forever 
+ممكن تلاقي شوي أغلاط املائيه بس عشان ، 100% مكتوبة فقط كلمات ميار وما احبيت اسال تشات وازبط كنت حابه بس مشاعري يكونو برساله يروحي.
+بحبك❤️
+
+حبيبتك الحلوه ميار</div>
+                <button id="letter-next-btn" class="cute-btn" onclick="showCakePage()">Taste the Sweetness ✨</button>
+            </div>
+        </div>
+        <p style="font-size: 11px; color: #aaa; margin-top: 30px; letter-spacing: 1px;">TAP THE HEART TO OPEN</p>
+    </div>
+
+    <div class="main-container" id="cake-page">
+        <p class="tagline">Make a Wish</p>
+        <h1 style="font-size: 2rem;">Cut the Cake!</h1>
+        <div class="divider-box"><div class="line"></div><div class="pulse-heart">🎂</div><div class="line"></div></div>
+        
+        <div class="cake-container" id="cake-touch-zone">
+            <img src="https://i.postimg.cc/sfHntmnN/1777615753205.jpg" class="cake-image-bg" id="cake-img-element">
+            <canvas id="cut-canvas"></canvas>
+            <div id="knife-cursor">🔪</div>
+        </div>
+
+        <div class="percentage-badge">Cutting... 🔪 <span id="cut-percent">0</span>%</div>
+        <p style="font-size: 11px; color: #888; margin-top: 15px;">Swipe directly across the cake to cut! ❤️</p>
+    </div>
+
+    <div class="main-container" id="slice-page">
+        <p class="tagline">Sweet Moments</p>
+        <h1 style="font-size: 1.8rem;">A Piece for You</h1>
+        <div class="divider-box"><div class="line"></div><div class="pulse-heart">🍰</div><div class="line"></div></div>
+        <img src="https://i.postimg.cc/4NqN1wyR/IMG-20260501-WA0000.jpg" class="slice-img">
+        <p style="font-family: 'Playfair Display'; color: #333; font-size: 18px;">Hope every bite is as sweet as you are!</p>
+    </div>
+
+    <button class="skip-btn" id="master-skip-btn" onclick="showPassword()">SKIP ➔</button>
+
+    <div id="password-overlay">
+        <div class="pass-card">
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 5px;">Enter Secret Key</h2>
+            <p class="pass-tip">Note: This key is not for the birthday person.</p>
+            <input type="password" id="passInput" class="pass-input" placeholder="••••">
+            <p id="errorNote" class="error-note">Incorrect key!</p>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn" style="background: #eee; flex:1" onclick="hidePassword()">Back</button>
+                <button class="btn btn-gold" style="flex:1" onclick="checkPassword()">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        document.body.addEventListener('click', function() {
+            const audio = document.getElementById('bgMusic');
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+
+        const target = new Date("May 11, 2026 00:00:00").getTime();
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = target - now;
+            if (diff > 0) {
+                document.getElementById('d').innerText = Math.floor(diff / 86400000).toString().padStart(2, '0');
+                document.getElementById('h').innerText = Math.floor((diff % 86400000) / 3600000).toString().padStart(2, '0');
+                document.getElementById('m').innerText = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0');
+                document.getElementById('s').innerText = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
+            } else {
+                document.getElementById('unlock-btn').style.display = 'block';
+                document.querySelector('.timer-row').style.display = 'none';
+            }
+        }
+        setInterval(updateTimer, 1000); updateTimer();
+
+        function showPassword() { document.getElementById('password-overlay').style.display = 'flex'; }
+        function hidePassword() { document.getElementById('password-overlay').style.display = 'none'; }
+        function checkPassword() {
+            if(document.getElementById('passInput').value === "5555") { goToPrank(); } 
+            else { document.getElementById('errorNote').style.display = 'block'; }
+        }
+
+        function goToPrank() {
+            document.getElementById('password-overlay').style.display = 'none';
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('master-skip-btn').style.display = 'none';
+            document.getElementById('prank-page').style.display = 'block';
+            resetPrankBtn();
+        }
+
+        let clicks = 0;
+        const texts = ["Almost there!", "Keep going!", "So close!", "Don't give up!", "Just one more!", "Success! ❤️"];
+        const pBtn = document.getElementById('prank-btn');
+        const pFrame = document.getElementById('btn-frame');
+
+        function resetPrankBtn() {
+            pBtn.style.left = '50%'; pBtn.style.top = '50%';
+            pBtn.style.transform = 'translate(-50%, -50%)';
+            pBtn.innerText = "Start Journey"; pBtn.style.background = "";
+            clicks = 0;
+        }
+
+        pBtn.addEventListener('click', () => {
+            if (clicks < 5) {
+                const maxX = pFrame.clientWidth - pBtn.clientWidth;
+                const maxY = pFrame.clientHeight - pBtn.clientHeight;
+                pBtn.style.left = Math.random() * maxX + 'px';
+                pBtn.style.top = Math.random() * maxY + 'px';
+                pBtn.style.transform = 'translate(0, 0)'; 
+                pBtn.innerText = texts[clicks];
+                clicks++;
+            } else {
+                pBtn.style.left = '50%'; pBtn.style.top = '50%';
+                pBtn.style.transform = 'translate(-50%, -50%)';
+                pBtn.innerText = texts[5]; 
+                pBtn.style.background = "#4CAF50"; 
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                
+                setTimeout(() => {
+                    document.getElementById('prank-page').style.display = 'none';
+                    document.getElementById('letter-page').style.display = 'block';
+                }, 1500);
+            }
+        });
+
+        function openLetter(event) {
+            if (event) event.stopPropagation();
+            document.getElementById('envelope').classList.add('open');
+            document.querySelector('.seal-btn').style.opacity = '0';
+            document.getElementById('letter-content-div').style.paddingBottom = '80px';
+            setTimeout(() => { document.getElementById('letter-next-btn').style.display = 'inline-block'; }, 1000);
+        }
+
+        function showCakePage() {
+            document.getElementById('letter-page').style.display = 'none';
+            document.getElementById('cake-page').style.display = 'block';
+            initCakeCanvas();
+        }
+
+        const canvas_cut = document.getElementById('cut-canvas');
+        const ctx_cut = canvas_cut.getContext('2d');
+        const knife = document.getElementById('knife-cursor');
+        const touchZone = document.getElementById('cake-touch-zone');
+        let drawing = false;
+        let points = 0;
+
+        function initCakeCanvas() {
+            canvas_cut.width = touchZone.clientWidth;
+            canvas_cut.height = touchZone.clientHeight;
+            ctx_cut.strokeStyle = "rgba(74, 44, 44, 0.8)"; 
+            ctx_cut.lineWidth = 4; ctx_cut.lineCap = "round";
+            ctx_cut.shadowBlur = 5; ctx_cut.shadowColor = "rgba(0,0,0,0.2)";
+        }
+
+        function startCut(x, y) {
+            drawing = true; ctx_cut.beginPath(); ctx_cut.moveTo(x, y);
+            knife.style.display = 'block'; updateKnifePos(x, y);
+        }
+
+        function doCut(x, y) {
+            if (!drawing) return;
+            ctx_cut.lineTo(x, y); ctx_cut.stroke();
+            updateKnifePos(x, y);
+            points += 5;
+            let progress = Math.min(Math.floor(points / 1.5), 100); 
+            document.getElementById('cut-percent').innerText = progress;
+            if (progress >= 100) {
+                drawing = false;
+                finishCake();
+            }
+        }
+
+        function updateKnifePos(x, y) {
+            knife.style.left = (x - 15) + 'px';
+            knife.style.top = (y - 15) + 'px';
+        }
+
+        touchZone.addEventListener('mousedown', e => startCut(e.offsetX, e.offsetY));
+        touchZone.addEventListener('mousemove', e => doCut(e.offsetX, e.offsetY));
+        window.addEventListener('mouseup', () => { drawing = false; knife.style.display = 'none'; });
+
+        touchZone.addEventListener('touchstart', e => {
+            const rect = touchZone.getBoundingClientRect();
+            startCut(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+        });
+        touchZone.addEventListener('touchmove', e => {
+            const rect = touchZone.getBoundingClientRect();
+            doCut(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+        });
+
+        function finishCake() {
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+            setTimeout(() => {
+                document.getElementById('cake-page').style.display = 'none';
+                document.getElementById('slice-page').style.display = 'block';
+            }, 1000);
+        }
+
+        const bg_canvas = document.getElementById('interactive-bg');
+        const bg_ctx = bg_canvas.getContext('2d');
+        let particles = [];
+        function initBG() {
+            bg_canvas.width = window.innerWidth; bg_canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push({ x: Math.random() * bg_canvas.width, y: Math.random() * bg_canvas.height, size: Math.random() * 3 + 1, speedY: -Math.random() * 0.4 - 0.1, speedX: (Math.random() - 0.5) * 0.3, opacity: Math.random() * 0.5 + 0.2 });
+            }
+        }
+        function drawBG() {
+            bg_ctx.clearRect(0, 0, bg_canvas.width, bg_canvas.height);
+            particles.forEach(p => {
+                bg_ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                bg_ctx.beginPath(); bg_ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); bg_ctx.fill();
+                p.y += p.speedY; p.x += p.speedX;
+                if (p.y < -10) p.y = bg_canvas.height + 10;
+            });
+            requestAnimationFrame(drawBG);
+        }
+        window.addEventListener('resize', initBG); initBG(); drawBG();
+    </script>
+</body>
+</html>
